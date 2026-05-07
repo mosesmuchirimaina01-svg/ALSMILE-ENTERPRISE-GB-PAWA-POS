@@ -1,0 +1,301 @@
+/* GB PAWA POS - Professional UI Styling
+   Balanced readability with compact density.
+   All colors use semantic CSS variables from index.css.
+*/
+
+/* ===== TABLE STYLING ===== */
+table th,
+table td {
+  padding: 0.5rem 0.75rem !important;
+  font-size: 0.75rem !important;
+  line-height: 1.4 !important;
+  border-right: 1px solid hsl(var(--border) / 0.5) !important;
+  border-bottom: 1px solid hsl(var(--border) / 0.5) !important;
+}
+
+table th:last-child,
+table td:last-child {
+  border-right: none !important;
+}
+
+table th {
+  min-height: 2.5rem !important;
+  height: 2.5rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  font-size: 0.6875rem !important;
+  letter-spacing: 0.025em;
+  background-color: hsl(var(--muted)) !important;
+  color: hsl(var(--foreground)) !important;
+  white-space: nowrap;
+}
+
+table tbody tr {
+  min-height: 3rem !important;
+  height: 3rem !important;
+  transition: background-color 0.15s ease;
+}
+
+table tbody tr:hover {
+  background-color: hsl(var(--accent) / 0.6) !important;
+}
+
+table tbody tr:nth-child(even) {
+  background-color: hsl(var(--muted) / 0.2);
+}
+
+table td {
+  font-size: 0.75rem !important;
+  vertical-align: middle;
+  color: hsl(var(--foreground));
+}
+
+/* Scrollable table containers - prevent full page scroll */
+.relative.w-full.overflow-auto {
+  max-height: 60vh;
+  overflow-y: auto;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+}
+
+.relative.w-full.overflow-auto thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.relative.w-full.overflow-auto thead th {
+  background-color: hsl(var(--muted)) !important;
+}
+
+/* ===== CARD STYLING ===== */
+.card-header,
+[class*="CardHeader"] {
+  padding: 0.75rem 1rem !important;
+}
+
+.card-content,
+[class*="CardContent"] {
+  padding: 0.75rem 1rem !important;
+}
+
+.card-title,
+[class*="CardTitle"] {
+  font-size: 0.8125rem !important;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* ===== FORM ELEMENTS ===== */
+label {
+  font-size: 0.6875rem !important;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  letter-spacing: 0.02em;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  font-size: 0.8125rem !important;
+}
+
+input.h-8,
+select.h-8 {
+  height: 2rem !important;
+  font-size: 0.75rem !important;
+  padding: 0.25rem 0.5rem !important;
+}
+
+input.h-7,
+select.h-7 {
+  height: 1.75rem !important;
+  font-size: 0.6875rem !important;
+  padding: 0.125rem 0.375rem !important;
+}
+
+/* ===== BUTTONS ===== */
+button.h-6 {
+  height: 1.5rem !important;
+  padding: 0 0.375rem !important;
+  font-size: 0.5625rem !important;
+}
+
+button.h-7 {
+  height: 1.75rem !important;
+  padding: 0 0.5rem !important;
+  font-size: 0.625rem !important;
+}
+
+button.h-8 {
+  height: 2rem !important;
+  padding: 0 0.5rem !important;
+  font-size: 0.6875rem !important;
+}
+
+/* ===== BADGE ===== */
+.badge,
+[class*="Badge"] {
+  padding: 0.125rem 0.375rem !important;
+  font-size: 0.5625rem !important;
+  font-weight: 600;
+}
+
+/* ===== TAB STYLING ===== */
+[role="tablist"] button,
+[class*="TabsTrigger"] {
+  font-size: 0.625rem !important;
+  padding: 0.375rem 0.625rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+/* ===== SCROLL CONTAINERS ===== */
+.max-rows-container {
+  max-height: calc(100vh - 200px);
+  overflow-y: auto;
+}
+
+.shopping-cart-scroll {
+  overflow-y: auto;
+  max-height: calc(100vh - 400px);
+}
+
+[class*="ScrollArea"] {
+  scrollbar-width: thin;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  table th,
+  table td {
+    padding: 0.5rem !important;
+    font-size: 0.8125rem !important;
+  }
+
+  table tbody tr {
+    min-height: 3rem !important;
+  }
+  
+  button.h-6,
+  button.h-7,
+  button.h-8 {
+    min-height: 2.5rem !important;
+    min-width: 2.5rem;
+  }
+}
+
+/* ===== PRINT ===== */
+@media print {
+  body > *:not(.print-only) {
+    display: none !important;
+  }
+  
+  .print-only {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+  
+  * {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .print-compact {
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+  }
+  
+  .print-compact table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .print-compact th,
+  .print-compact td {
+    padding: 2px 4px;
+    border-bottom: 1px solid #ddd;
+  }
+}
+
+/* ===== DEALER KEYPAD ===== */
+.dealer-keypad button {
+  font-size: 1.25rem !important;
+  font-weight: 700;
+  min-width: 3rem;
+  min-height: 3rem;
+}
+
+/* ===== ITEM GRID ===== */
+.item-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.item-grid-cell {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  font-size: 0.5rem;
+  text-align: center;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.item-grid-cell:hover {
+  background-color: hsl(var(--accent));
+  transform: scale(1.02);
+}
+
+.item-grid-cell img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: cover;
+  border-radius: 0.125rem;
+}
+
+/* ===== DIALOG ===== */
+[role="dialog"] {
+  padding: 1rem !important;
+}
+
+[role="dialog"] h2 {
+  font-size: 0.875rem !important;
+}
+
+/* ===== BARCODE SCANNER GLOBAL INPUT ===== */
+.barcode-scanner-input {
+  position: fixed;
+  top: -100px;
+  left: -100px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}

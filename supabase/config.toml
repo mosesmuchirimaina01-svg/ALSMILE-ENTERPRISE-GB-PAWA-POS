@@ -1,0 +1,34 @@
+project_id = "bxdjwkmhleiglaswwhie"
+
+[functions.create-company]
+verify_jwt = false
+
+[functions.create-user]
+verify_jwt = false
+
+[functions.reset-password]
+verify_jwt = false
+
+[functions.create-super-admin]
+verify_jwt = false
+
+[functions.mpesa-save-settings]
+verify_jwt = false
+
+[functions.mpesa-stk-push]
+verify_jwt = false
+
+[functions.mpesa-callback]
+verify_jwt = false
+
+[functions.mpesa-test-connection]
+verify_jwt = false
+
+[functions.mpesa-sms-receiver]
+verify_jwt = false
+
+[functions.verify-super-admin]
+verify_jwt = false
+
+[functions.list-super-admins]
+verify_jwt = false

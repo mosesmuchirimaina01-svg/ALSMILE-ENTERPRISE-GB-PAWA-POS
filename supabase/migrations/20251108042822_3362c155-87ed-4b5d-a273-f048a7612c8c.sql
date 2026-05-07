@@ -1,0 +1,2 @@
+-- Add item_type column to products table to distinguish between product sales and service sales
+ALTER TABLE products ADD COLUMN IF NOT EXISTS item_type text DEFAULT 'product' CHECK (item_type IN ('product', 'service'));
